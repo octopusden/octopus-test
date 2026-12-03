@@ -30,7 +30,7 @@ jobs:
   # by design, and Central refuses a file without a signature.
   release-gradle-public:
     name: release/gradle-public
-    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@1da7f9c3156b16e5ba578a6b24e7b6081e5b916e
     with:
       flow-type: public
       java-version: "21"
@@ -40,7 +40,7 @@ jobs:
 
   release-gradle-hybrid:
     name: release/gradle-hybrid
-    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@1da7f9c3156b16e5ba578a6b24e7b6081e5b916e
     with:
       flow-type: hybrid
       java-version: "21"
@@ -52,7 +52,7 @@ jobs:
 
   release-gradle-hybrid-docker:
     name: release/gradle-hybrid-docker
-    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@1da7f9c3156b16e5ba578a6b24e7b6081e5b916e
     with:
       flow-type: hybrid
       java-version: "21"
@@ -71,7 +71,7 @@ jobs:
   # No allowlist: the publication guard does not run when nothing goes to Central.
   release-gradle-hybrid-docker-no-nexus:
     name: release/gradle-hybrid-docker-no-nexus
-    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@1da7f9c3156b16e5ba578a6b24e7b6081e5b916e
     with:
       flow-type: hybrid
       java-version: "21"
@@ -88,7 +88,7 @@ jobs:
 
   release-maven-public:
     name: release/maven-public
-    uses: octopusden/octopus-base/.github/workflows/common-java-maven-release.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-maven-release.yml@1da7f9c3156b16e5ba578a6b24e7b6081e5b916e
     with:
       flow-type: public
       java-version: "21"
@@ -97,7 +97,7 @@ jobs:
 
   release-maven-hybrid:
     name: release/maven-hybrid
-    uses: octopusden/octopus-base/.github/workflows/common-java-maven-release.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-maven-release.yml@1da7f9c3156b16e5ba578a6b24e7b6081e5b916e
     with:
       flow-type: hybrid
       java-version: "21"
