@@ -1,4 +1,4 @@
-name: Release Gradle Public
+name: Central registration canary 275
 
 on: workflow_dispatch
 
@@ -10,9 +10,10 @@ permissions:
 
 jobs:
   release:
-    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@67cd17ef39aec5410a2f2945b72e5ac0cc1dc3ce
     with:
       flow-type: public
+      register-release-immediately: true
       java-version: '21'
       # The build declares bootJava, a ~20 MB fat jar that is unsigned by design: only mavenJava is
       # signed. Sent to Central, it breaks the publication guard's size rule, and Central refuses a
