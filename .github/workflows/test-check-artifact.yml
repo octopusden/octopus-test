@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   build:
-    uses: octopusden/octopus-base/.github/workflows/common-check-and-register-release.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-check-and-register-release.yml@f870059d0295fdd020950bcdc762fb642c6f80b9
     with:
       artifact-pattern: "octopus-test/_VER_/octopus-test-_VER_.jar"
     secrets: inherit
