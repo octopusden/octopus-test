@@ -29,6 +29,7 @@ jobs:
     name: build/gradle-public
     uses: octopusden/octopus-base/.github/workflows/common-java-gradle-build.yml@68431038e3163255699e1433e08237a1b110e7e7
     with:
+      resolve-from-central-mirror: true
       flow-type: public
       java-version: "21"
 
@@ -36,6 +37,7 @@ jobs:
     name: build/gradle-hybrid
     uses: octopusden/octopus-base/.github/workflows/common-java-gradle-build.yml@68431038e3163255699e1433e08237a1b110e7e7
     with:
+      resolve-from-central-mirror: true
       flow-type: hybrid
       java-version: "21"
 
@@ -43,6 +45,7 @@ jobs:
     name: build/gradle-hybrid-docker
     uses: octopusden/octopus-base/.github/workflows/common-java-gradle-build.yml@68431038e3163255699e1433e08237a1b110e7e7
     with:
+      resolve-from-central-mirror: true
       flow-type: hybrid
       java-version: "21"
       docker-image: octopus-test
@@ -51,6 +54,7 @@ jobs:
     name: build/maven-public
     uses: octopusden/octopus-base/.github/workflows/common-java-maven-build.yml@68431038e3163255699e1433e08237a1b110e7e7
     with:
+      resolve-from-central-mirror: true
       java-version: "21"
 
   release-smoke:

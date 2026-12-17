@@ -11,4 +11,5 @@ jobs:
   quality:
     uses: octopusden/octopus-base/.github/workflows/common-java-gradle-quality-gates.yml@68431038e3163255699e1433e08237a1b110e7e7
     with:
+      resolve-from-central-mirror: true
       java-version: '21'

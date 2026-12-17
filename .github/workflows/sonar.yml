@@ -12,6 +12,7 @@ jobs:
     name: sonar/gradle
     uses: octopusden/octopus-base/.github/workflows/common-java-gradle-sonar.yml@68431038e3163255699e1433e08237a1b110e7e7
     with:
+      resolve-from-central-mirror: true
       java-version: '21'
       quality-gate-wait: false
     # `secrets: inherit` is not optional. SONAR_TOKEN is a Prod environment secret,
@@ -29,6 +30,7 @@ jobs:
     name: sonar/maven
     uses: octopusden/octopus-base/.github/workflows/common-java-maven-sonar.yml@68431038e3163255699e1433e08237a1b110e7e7
     with:
+      resolve-from-central-mirror: true
       java-version: '8'
       quality-gate-wait: false
       mvn-parameters: -f sonar-canary-maven/pom.xml
