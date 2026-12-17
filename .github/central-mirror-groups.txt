@@ -1,0 +1,13 @@
+plugins org.jetbrains.kotlin
+plugins org.jetbrains.kotlin.jvm
+plugins org.jetbrains.kotlin.plugin.spring
+plugins org.springframework.boot
+plugins com.bmuschko
+project: org.jetbrains.kotlin
+project: org.jetbrains.kotlinx
+project: org.junit.jupiter
+project: org.junit.platform
+project: org.springframework.boot
+project: org.springframework
+project: org.slf4j
+project: com.fasterxml.jackson.core

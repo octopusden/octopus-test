@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   security:
-    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-security-reports.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-security-reports.yml@68431038e3163255699e1433e08237a1b110e7e7
     with:
       java-version: '21'
       enable-dependency-check: false
