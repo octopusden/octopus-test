@@ -70,7 +70,7 @@ publishing {
             // uploading a ~20 MB Spring Boot executable jar to Maven Central — 91 versions, ~1.45 GB
             // in total, and ~41 MB of the org's 80 MB monthly quota in July 2026 alone.
             // The classifier is cleared so the published coordinate keeps the classifier-less name
-            // that check-and-register.yml and test-check-artifact.yml poll. bootJar itself is
+            // that test-check-artifact.yml polls. bootJar itself is
             // untouched: the docker image build still uses it.
             artifact(tasks.named("jar")) { classifier = "" }
             artifact(tasks["sourcesJar"])

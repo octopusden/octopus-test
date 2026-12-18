@@ -9,6 +9,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      octopus-base:
+        patterns:
+          - "octopusden/octopus-base*"
 
   - package-ecosystem: "gradle"
     directory: "/" # Location of package manifests
