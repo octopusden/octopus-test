@@ -10,13 +10,13 @@ permissions:
 jobs:
   # Execute reusable release flows without publish side effects.
   #
-  # Every job below passes `secrets: inherit`, deliberately: this suite is the consumer canary
+  # Every reusable release job below passes `secrets: inherit`, deliberately: this suite is the consumer canary
   # for common-java-gradle-release, so it must invoke that workflow the same way real callers do
   # — all of them use `secrets: inherit`. Narrowing to an explicit secret map here would make the
   # canary diverge from the contract it exists to verify, and could hide a missing-secret failure
   # that a real release would hit. `dry-run: true` is what keeps these runs side-effect-free.
   #
-  # Every job here pins a RELEASED octopus-base tag, never an unmerged branch. This suite is
+  # Every reusable release job here pins a RELEASED octopus-base tag, never an unmerged branch. This suite is
   # reached two ways, and the second one is why: octopus-base's own consumer-verify pushes a
   # branch here with every `octopusden/octopus-base/...@<ref>` rewritten to the commit under test,
   # and it rewrites the ref while leaving `with:` untouched. An input that exists only on some
@@ -105,3 +105,29 @@ jobs:
       build-version: 0.0.0-smoke-${{ github.run_number }}
       dry-run: true
     secrets: inherit
+
+  registration-contract:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read the Gradle release workflow ref
+        id: base
+        run: |
+          set -euo pipefail
+          ref="$(ruby .github/scripts/check-registration.rb --ref)"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: octopusden/octopus-base
+          ref: ${{ steps.base.outputs.ref }}
+          path: .base
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            .github/scripts
+      - name: Check release ordering and simulate registration offline
+        run: ruby .github/scripts/check-registration.rb .base
