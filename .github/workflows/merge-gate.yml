@@ -57,6 +57,12 @@ jobs:
     name: release-smoke
     uses: ./.github/workflows/release-smoke.yml
 
+  registration-contract:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/registration-contract.yml
+
   gate-merge:
     name: gate/merge
     if: ${{ always() }}
@@ -69,6 +75,7 @@ jobs:
       - build-gradle-hybrid-docker
       - build-maven-public
       - release-smoke
+      - registration-contract
     runs-on: ubuntu-latest
     steps:
       - name: Validate gate results
@@ -77,7 +84,13 @@ jobs:
           set -euo pipefail
 
           results='${{ toJson(needs) }}'
-          failed="$(jq -r 'to_entries[] | select(.value.result != "success") | "\(.key): \(.value.result)"' <<<"${results}")"
+          # Only non-PR runs intentionally skip the registration contract.
+          failed="$(jq -r --arg event "$GITHUB_EVENT_NAME" '
+            to_entries[]
+            | select(.value.result != "success")
+            | select(($event != "pull_request" and .key == "registration-contract" and .value.result == "skipped") | not)
+            | "\(.key): \(.value.result)"
+          ' <<<"$results")"
 
           {
             echo "### Merge gate results"
