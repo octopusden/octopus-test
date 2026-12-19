@@ -10,13 +10,13 @@ permissions:
 jobs:
   # Execute reusable release flows without publish side effects.
   #
-  # Every job below passes `secrets: inherit`, deliberately: this suite is the consumer canary
+  # Every reusable job below passes `secrets: inherit`, deliberately: this suite is the consumer canary
   # for common-java-gradle-release, so it must invoke that workflow the same way real callers do
   # — all of them use `secrets: inherit`. Narrowing to an explicit secret map here would make the
   # canary diverge from the contract it exists to verify, and could hide a missing-secret failure
   # that a real release would hit. `dry-run: true` is what keeps these runs side-effect-free.
   #
-  # Every job here pins a RELEASED octopus-base tag, never an unmerged branch. This suite is
+  # Every reusable job here pins a RELEASED octopus-base tag, never an unmerged branch. This suite is
   # reached two ways, and the second one is why: octopus-base's own consumer-verify pushes a
   # branch here with every `octopusden/octopus-base/...@<ref>` rewritten to the commit under test,
   # and it rewrites the ref while leaving `with:` untouched. An input that exists only on some
@@ -105,3 +105,30 @@ jobs:
       build-version: 0.0.0-smoke-${{ github.run_number }}
       dry-run: true
     secrets: inherit
+
+  registration-config:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Gradle release registration settings
+        shell: ruby {0}
+        run: |
+          require 'yaml'
+          callers = %w[public hybrid].map do |flow|
+            file = ".github/workflows/release-gradle-#{flow}.yml"
+            job = YAML.safe_load(File.read(file)).fetch('jobs').fetch('release')
+            inputs = job.fetch('with')
+            abort "#{file}: expected immediate registration" unless
+              inputs['flow-type'] == flow && inputs['register-release-immediately'] == true &&
+              !inputs['dry-run'] && job['secrets'] == 'inherit'
+            job.fetch('uses')
+          end
+          # Consumer verification replaces release tags with the candidate SHA.
+          prefix = 'octopusden/octopus-base/.github/workflows/common-java-gradle-release.yml@'
+          abort 'Expected matching Gradle release refs' unless callers.uniq.size == 1 &&
+            callers.first.start_with?(prefix) && callers.first.size > prefix.size
+          abort 'Remove the duplicate registration trigger' if File.exist?('.github/workflows/check-and-register.yml')
