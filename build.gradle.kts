@@ -15,7 +15,7 @@ plugins {
     id("org.jetbrains.kotlin.jvm") version "1.9.25"
     id("org.springframework.boot") version "3.2.12"
     id("io.spring.dependency-management") version "1.1.6"
-    id("com.bmuschko.docker-spring-boot-application") version "9.4.0"
+    id("com.bmuschko.docker-spring-boot-application") version "10.0.0"
     id("org.sonarqube") version "7.5.0.8588"
 }
 
