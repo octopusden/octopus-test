@@ -46,7 +46,7 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Assert the Maven analysis saw every source root
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
