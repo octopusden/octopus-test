@@ -20,7 +20,7 @@ jobs:
           name: savedData
           path: data.txt   
       - name: download
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: savedData
       - shell: bash
