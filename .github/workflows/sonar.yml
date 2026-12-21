@@ -9,8 +9,11 @@ permissions:
 
 jobs:
   gradle:
+    # Both scanners publish to the same SonarCloud project and PR. Let the
+    # Maven fixture finish processing first, then publish the main Gradle project.
+    needs: maven
     name: sonar/gradle
-    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-sonar.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-gradle-sonar.yml@v3.7.0
     with:
       java-version: '21'
       quality-gate-wait: false
@@ -27,10 +30,10 @@ jobs:
   # pointed at the same project.
   maven:
     name: sonar/maven
-    uses: octopusden/octopus-base/.github/workflows/common-java-maven-sonar.yml@v3.4.1
+    uses: octopusden/octopus-base/.github/workflows/common-java-maven-sonar.yml@v3.7.0
     with:
       java-version: '8'
-      quality-gate-wait: false
+      quality-gate-wait: true
       mvn-parameters: -f sonar-canary-maven/pom.xml
     secrets: inherit
 
